@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AquaGuard – Smart Water Wastage Monitoring & Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--n:#0b2545;--n2:#13315c;--a:#13c4d6;--c:#00b4d8;--bg:#eef4f8;--ln:#dbe5ec;--tx:#1b2b3a;--mu:#64798c;--ok:#16a34a;--wa:#d97706;--re:#dc2626}
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.brand,.kv{font-family:Sora,system-ui,sans-serif}
+body{background:var(--bg);color:var(--tx);font-size:15px}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+/* login */
+#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.hero{background:linear-gradient(160deg,var(--n),var(--n2) 60%,#0e5a7a);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero h1{font-size:2.5rem;line-height:1.15;max-width:15ch}
+.hero p{margin-top:16px;max-width:42ch;color:#b8d4e3;line-height:1.55}
+.drop{width:76px;height:76px;margin-bottom:24px;animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.waves{position:absolute;left:0;right:0;bottom:0;height:120px;opacity:.35}
+.waves svg{width:200%;height:100%;animation:slide 14s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.loop span{border:1px solid #ffffff44;border-radius:99px;padding:5px 12px;font-size:.8rem;color:#d4ecf6}
+.lbox{display:flex;align-items:center;justify-content:center;padding:32px;background:#fff}
+.lform{width:100%;max-width:380px}
+.lform h2{font-size:1.5rem;margin-bottom:4px}
+.lform .sub{color:var(--mu);margin-bottom:20px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);padding:5px;border-radius:12px;margin-bottom:18px}
+.tabs button{border:0;background:none;padding:9px 4px;border-radius:9px;cursor:pointer;color:var(--mu);font-size:.85rem}
+.tabs button.on{background:var(--n);color:#fff}
+label{display:block;font-size:.85rem;color:var(--mu);margin-bottom:12px}
+input,select,textarea{width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:#fff;color:var(--tx)}
+textarea{min-height:80px;resize:vertical}
+.btn{background:var(--n);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;font-weight:600;transition:background .2s,transform .1s}
+.btn:hover{background:var(--n2)}.btn:active{transform:scale(.97)}
+.btn.full{width:100%;padding:12px}
+.btn.alt{background:var(--c)}.btn.ok{background:var(--ok)}.btn.ghost{background:#fff;color:var(--n);border:1px solid var(--ln)}
+.demo{margin-top:18px;padding:12px;background:var(--bg);border-radius:12px;font-size:.82rem;color:var(--mu)}
+.demo code{color:var(--n);cursor:pointer;font-weight:600}
+.err{color:var(--re);font-size:.85rem;min-height:1.2em;margin-bottom:6px}
+/* app */
+#app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+#side{background:var(--n);color:#b8cfe0;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{color:#fff;font-size:1.25rem;font-weight:700;padding:6px 10px 18px}
+.brand em{color:var(--a);font-style:normal}
+#side a{padding:11px 12px;border-radius:10px;cursor:pointer;transition:background .2s}
+#side a:hover{background:#ffffff14}
+#side a.on{background:var(--a);color:var(--n);font-weight:700}
+#side a.out{margin-top:auto;color:#ff9b9b}
+#top{display:flex;align-items:center;gap:14px;padding:14px 28px;background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+#top h2{font-size:1.15rem}.sp{flex:1}
+.burger{display:none;border:0;background:none;font-size:1.4rem;cursor:pointer}
+.bell{position:relative;cursor:pointer;font-size:1.3rem;padding:4px 8px}
+.bell b{position:absolute;top:-2px;right:-2px;background:var(--re);color:#fff;font-size:.65rem;border-radius:99px;padding:1px 6px}
+.who{text-align:right;font-weight:600;line-height:1.2}.who small{display:block;color:var(--mu);font-weight:400}
+#np{position:absolute;right:24px;top:64px;width:340px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--ln);border-radius:14px;box-shadow:0 12px 32px #0b254522;z-index:9;max-height:420px;overflow:auto}
+#np div{padding:12px 14px;border-bottom:1px solid var(--ln);font-size:.88rem}
+#np small{display:block;color:var(--mu);margin-top:3px}
+#main{padding:26px 28px;max-width:1200px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px}
+.card h3{font-size:1rem;margin-bottom:12px}
+.kpi{display:flex;gap:14px;align-items:center}
+.kpi .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:#e0f7fb}
+.kv{font-size:1.7rem;font-weight:700;line-height:1}
+.kl{color:var(--mu);font-size:.82rem;margin-top:4px}
+.sec{margin:26px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sec h3{font-size:1.1rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{text-align:left;color:var(--mu);font-weight:600;padding:10px;border-bottom:1px solid var(--ln)}
+td{padding:11px 10px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tw{overflow-x:auto}
+.bd{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.s0{background:#e8eef4;color:#42607a}.s1{background:#fef3c7;color:#92400e}.s2{background:#e0f2fe;color:#075985}.s3{background:#cffafe;color:#0e7490}.s4{background:#dcfce7;color:#166534}
+.steps{display:flex;margin-top:14px}
+.st{flex:1;text-align:center;font-size:.72rem;color:var(--mu);position:relative}
+.st i{display:block;width:18px;height:18px;border-radius:50%;background:var(--ln);margin:0 auto 5px;position:relative;z-index:1}
+.st:before{content:"";position:absolute;top:8px;left:-50%;width:100%;height:3px;background:var(--ln)}
+.st:first-child:before{display:none}
+.st.done i,.st.done:before{background:var(--a)}
+.st.cur i{box-shadow:0 0 0 4px #13c4d633}.st.done{color:var(--tx)}
+.crow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.meta{color:var(--mu);font-size:.85rem;margin-top:3px}
+.tag{font-size:.75rem;color:var(--ok);font-weight:600}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.ov{position:fixed;inset:0;background:#0b254588;display:grid;place-items:center;z-index:20;padding:16px}
+.md{background:#fff;border-radius:16px;padding:24px;width:100%;max-width:520px;max-height:92vh;overflow:auto;animation:pop .2s}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.md img,.pv{max-width:100%;max-height:200px;border-radius:10px;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#toast{position:fixed;bottom:22px;right:22px;background:var(--n);color:#fff;padding:13px 18px;border-radius:12px;z-index:30;transition:.3s;transform:translateY(90px);opacity:0;border-left:5px solid var(--a)}
+#toast.show{transform:none;opacity:1}
+.note{background:#fff8e6;border:1px solid #f5dd9b;color:#7a5b06;border-radius:10px;padding:8px 12px;font-size:.82rem}
+.ul{padding-left:18px;line-height:1.8}
+.act{list-style:none;padding:0}.act li{padding:8px 0;border-bottom:1px solid var(--ln);font-size:.88rem}.act small{color:var(--mu);display:block}
+canvas{max-height:280px}
+@media(max-width:860px){
+#login{grid-template-columns:1fr}.hero{padding:36px 24px}.hero h1{font-size:1.9rem}
+#app{grid-template-columns:1fr}
+#side{position:fixed;z-index:15;width:250px;transform:translateX(-100%);transition:.25s}
+body.open #side{transform:none}
+.burger{display:block}#main{padding:18px 14px}#top{padding:12px 14px}.f2{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section id="login">
+  <div class="hero">
+    <svg class="drop" viewBox="0 0 64 64"><path d="M32 4C32 4 12 28 12 40a20 20 0 0040 0C52 28 32 4 32 4z" fill="#13c4d6"/><path d="M22 42a10 10 0 008 9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <h1>Every drop wasted is a problem you can fix.</h1>
+    <p>AquaGuard helps hostels, colleges and companies report leaks, track repairs and measure water saved, all in one place.</p>
+    <div class="loop"><span>Report</span><span>Track</span><span>Assign</span><span>Fix</span><span>Verify</span></div>
+    <div class="waves"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q150 0 300 60 T600 60 T900 60 T1200 60 V120 H0Z" fill="#13c4d6"/></svg></div>
+  </div>
+  <div class="lbox"><div class="lform">
+    <h2>Sign in</h2><p class="sub">Smart Water Wastage Monitoring & Management System</p>
+    <div class="tabs" id="tabs"></div>
+    <label>Email / Username<input id="lu" autocomplete="username"></label>
+    <label>Password<input id="lp" type="password" autocomplete="current-password"></label>
+    <div class="err" id="le"></div>
+    <button class="btn full" onclick="login()">Sign in</button>
+    <div class="demo" id="demo"></div>
+  </div></div>
+</section>
+
+<div id="app" hidden>
+  <nav id="side"></nav>
+  <div><header id="top"></header><div id="np" hidden></div><main id="main"></main></div>
+</div>
+<div id="modal"></div><div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=t=>new Date(t).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+const ST=['Submitted','Pending','Assigned','In Progress','Resolved'];
+const TYPES=['Leaking Tap','Pipe Leakage','Tank Overflow','Faulty Water Fixture','Other'];
+const WK=['Suresh Babu','Imran Khan','Lakshmi Devi','Ramesh Naidu'];
+const BLD=['Hostel Block A','Hostel Block B','College Main Block','Science Lab','Canteen'];
+const ROLE={student:'Student / Employee',maint:'Maintenance Team',admin:'Administrator'};
+const USERS=[{u:'student@demo.com',p:'student123',role:'student',name:'Aarav Kumar'},{u:'maint@demo.com',p:'maint123',role:'maint',name:'Ravi Teja'},{u:'admin@demo.com',p:'admin123',role:'admin',name:'Dr. Meera Rao'}];
+const NAV={
+ student:[['dash','Dashboard','🏠'],['report','Report wastage','💧'],['track','My complaints','📋'],['usage','Water usage','📈'],['aware','Awareness','🌱']],
+ maint:[['dash','Dashboard','🏠'],['usage','Water usage','📈'],['aware','Awareness','🌱']],
+ admin:[['dash','Analytics','🏠'],['all','All complaints','📋'],['usage','Water usage','📈'],['aware','Awareness','🌱']]};
+const TITLE={dash:'Dashboard',report:'Report water wastage',track:'My complaints',usage:'Water usage',aware:'Awareness',all:'All complaints'};
+
+/* ---------- data store (localStorage) ---------- */
+function seed(){
+ const h=n=>Date.now()-n*36e5;
+ const R=(id,title,type,b,fl,loc,desc,st,age,w,n,v)=>({id,title,type,building:b,floor:fl,loc,desc,photo:'',by:'Aarav Kumar',date:h(age),status:st,worker:w||'',notes:n||'',verified:!!v});
+ return{seq:1006,
+ reports:[
+  R('WW-1001','Water leaking from a tap in Hostel Block A','Leaking Tap','Hostel Block A','2','Wash area near Room 214','The tap drips continuously, even when fully closed.','In Progress',30,'Suresh Babu'),
+  R('WW-1002','Overflowing overhead tank in Block B','Tank Overflow','Hostel Block B','Terrace','Overhead tank','Water has been overflowing since morning.','Assigned',20,'Imran Khan'),
+  R('WW-1003','Pipe leakage near the college washroom','Pipe Leakage','College Main Block','Ground','Washroom corridor','Water is pooling on the floor near the pipe joint.','Submitted',3),
+  R('WW-1004','Faulty water fixture in the laboratory','Faulty Water Fixture','Science Lab','1','Lab 3 sink','The sink valve does not close fully.','Resolved',150,'Suresh Babu','Valve replaced and tested.',true),
+  R('WW-1005','Canteen wash basin tap running','Leaking Tap','Canteen','Ground','Wash basin','The tap is broken and runs constantly.','Resolved',60,'Imran Khan','Washer replaced.',false)],
+ notes:[
+  {to:'admin',msg:'High water usage detected in Hostel Block B',ts:h(5),read:false},
+  {to:'maint',msg:'New complaint WW-1003 received: Pipe leakage near the college washroom',ts:h(3),read:false},
+  {to:'student',msg:'Repair is in progress for WW-1001',ts:h(10),read:false}],
+ log:[{msg:'WW-1005 resolved by Imran Khan',ts:h(60)},{msg:'WW-1002 assigned to Imran Khan',ts:h(18)},{msg:'WW-1001 repair started by Suresh Babu',ts:h(10)}]};
+}
+let S=JSON.parse(localStorage.getItem('aquaguard')||'null')||seed();
+const save=()=>localStorage.setItem('aquaguard',JSON.stringify(S));
+let U=JSON.parse(localStorage.getItem('aquaguard_user')||'null'),view='dash',role='student',flt='All',after=null,CH=[],photo='';
+function notify(to,msg){S.notes.unshift({to,msg,ts:Date.now(),read:false})}
+function logAct(msg){S.log.unshift({msg,ts:Date.now()})}
+function toast(m){const t=$('#toast');t.textContent=m;t.className='show';clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',2800)}
+const badge=s=>`<span class="bd s${ST.indexOf(s)}">${s}</span>`;
+
+/* ---------- login ---------- */
+function drawLogin(){
+ $('#tabs').innerHTML=Object.entries(ROLE).map(([k,l])=>`<button class="${k==role?'on':''}" onclick="role='${k}';drawLogin()">${l.split(' / ')[0]}</button>`).join('');
+ const d=USERS.find(x=>x.role==role);
+ $('#demo').innerHTML=`<b>Demo account</b> (click to fill)<br><code onclick="fill()">${d.u} / ${d.p}</code>`;
+}
+function fill(){const d=USERS.find(x=>x.role==role);$('#lu').value=d.u;$('#lp').value=d.p}
+function login(){
+ const u=$('#lu').value.trim().toLowerCase(),p=$('#lp').value;
+ const f=USERS.find(x=>x.role==role&&x.u==u&&x.p==p);
+ if(!f){$('#le').textContent='Email or password is incorrect for the '+ROLE[role]+' role.';return}
+ U=f;view='dash';localStorage.setItem('aquaguard_user',JSON.stringify(U));$('#le').textContent='';render();toast('Welcome, '+U.name)
+}
+function logout(){U=null;localStorage.removeItem('aquaguard_user');$('#np').hidden=true;document.body.classList.remove('open');render();toast('Signed out')}
+function go(v){view=v;document.body.classList.remove('open');$('#np').hidden=true;render()}
+
+/* ---------- shell ---------- */
+function kill(){CH.forEach(c=>c.destroy());CH=[]}
+function chart(id,cfg){cfg.options=Object.assign({responsive:true,maintainAspectRatio:false},cfg.options||{});CH.push(new Chart($(id),cfg))}
+function render(){
+ kill();$('#login').hidden=!!U;$('#app').hidden=!U;
+ if(!U){drawLogin();return}
+ $('#side').innerHTML=`<div class="brand">💧 Aqua<em>Guard</em></div>`+NAV[U.role].map(([k,l,i])=>`<a class="${k==view?'on':''}" onclick="go('${k}')">${i} ${l}</a>`).join('')+`<a class="out" onclick="logout()">⎋ Log out</a>`;
+ const un=S.notes.filter(n=>n.to==U.role&&!n.read).length;
+ $('#top').innerHTML=`<button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')">☰</button><h2>${view=='dash'&&U.role=='admin'?'Analytics':TITLE[view]}</h2><span class="sp"></span><div class="bell" onclick="toggleN()" title="Notifications">🔔${un?`<b>${un}</b>`:''}</div><div class="who">${esc(U.name)}<small>${ROLE[U.role]}</small></div>`;
+ after=null;$('#main').innerHTML=V[view]();window.scrollTo(0,0);after&&after();
+}
+function toggleN(){
+ const p=$('#np');
+ if(!p.hidden){p.hidden=true;return}
+ const l=S.notes.filter(n=>n.to==U.role);
+ p.innerHTML=l.length?l.map(n=>`<div>${n.read?'':'● '}${esc(n.msg)}<small>${fmt(n.ts)}</small></div>`).join(''):'<div>No notifications yet.</div>';
+ p.hidden=false;l.forEach(n=>n.read=true);save();
+ const b=document.querySelector('.bell b');b&&b.remove()
+}
+
+/* ---------- helpers ---------- */
+const kpi=(ic,v,l)=>`<div class="card kpi"><div class="ic">${ic}</div><div><div class="kv">${v}</div><div class="kl">${l}</div></div></div>`;
+function steps(r){const i=ST.indexOf(r.status);return`<div class="steps">${ST.map((s,k)=>`<div class="st ${k<=i?'done':''} ${k==i?'cur':''}"><i></i>${s}</div>`).join('')}</div>`}
+function stats(){const n=S.reports.length,r=S.reports.filter(x=>x.status=='Resolved').length,tot=120+n,res=105+r;
+ return{tot,res,pend:tot-res,saved:24000+r*250}}
+function table(list,mgr){
+ if(!list.length)return'<p class="meta">No complaints match this filter.</p>';
+ return`<div class="tw"><table><tr><th>ID</th><th>Issue</th><th>Location</th><th>Submitted</th><th>Status</th><th>Assigned to</th><th></th></tr>${list.map(r=>`<tr><td><b>${r.id}</b></td><td>${esc(r.title)}<div class="meta">${r.type}</div></td><td>${esc(r.building)}<div class="meta">${esc(r.loc)}</div></td><td>${fmt(r.date)}</td><td>${badge(r.status)}${r.verified?'<div class="tag">✔ Verified</div>':''}</td><td>${esc(r.worker||'—')}</td><td><button class="btn alt" onclick="manage('${r.id}')">${mgr}</button></td></tr>`).join('')}</table></div>`}
+function filterBar(){return`<select style="width:auto;margin:0" onchange="flt=this.value;render()">${['All',...ST].map(s=>`<option ${s==flt?'selected':''}>${s}</option>`).join('')}</select>`}
+const filtered=()=>S.reports.filter(r=>flt=='All'||r.status==flt);
+
+/* ---------- views ---------- */
+const V={
+ dash(){return{student:sDash,maint:mDash,admin:aDash}[U.role]()},
+ report(){return`<div class="card" style="max-width:760px"><h3>Tell us what is being wasted</h3>
+ <form onsubmit="submitReport(event)"><label>Complaint title<input name="title" required placeholder="e.g. Tap leaking in washroom"></label>
+ <div class="f2"><label>Type of issue<select name="type">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select></label>
+ <label>Building name<select name="building">${BLD.map(t=>`<option>${t}</option>`).join('')}</select></label>
+ <label>Floor number<input name="floor" required placeholder="e.g. 2 or Ground"></label>
+ <label>Exact location<input name="loc" required placeholder="e.g. Near Room 214"></label></div>
+ <label>Description of the problem<textarea name="desc" required></textarea></label>
+ <label>Upload photo (optional)<input type="file" accept="image/*" onchange="pickPhoto(this)"></label><div id="pv"></div>
+ <button class="btn">Submit complaint</button></form></div>`},
+ track(){const m=S.reports.filter(r=>r.by==U.name);
+ return m.length?m.map(r=>`<div class="card" style="margin-bottom:14px"><div class="crow"><div><b>${r.id}</b> · ${esc(r.title)}<div class="meta">${r.type} · ${esc(r.building)}, floor ${esc(r.floor)}, ${esc(r.loc)}</div><div class="meta">Submitted ${fmt(r.date)}${r.worker?' · Assigned to '+esc(r.worker):''}</div></div><div>${badge(r.status)}${r.verified?'<div class="tag">✔ Verified by admin</div>':''}</div></div>${steps(r)}${r.notes?`<div class="meta" style="margin-top:10px">Repair note: ${esc(r.notes)}</div>`:''}</div>`).join(''):'<div class="card">You have not reported anything yet. Use “Report wastage” to file your first complaint.</div>'},
+ all(){return`<div class="sec"><h3>Manage and verify complaints</h3>${filterBar()}</div><div class="card">${table(filtered(),'Manage')}</div>`},
+ usage:usagePage,
+ aware(){const c=(t,l)=>`<div class="card"><h3>${t}</h3><ul class="ul">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ return`<div class="grid g2">`+
+ c('💧 Why saving water matters',['Fresh water is shared by everyone on campus and in the city.','Wasted water also wastes pumping power and money.','Small leaks add up to thousands of litres a month.'])+
+ c('🔍 Common causes of wastage',['Dripping taps and worn washers','Overflowing overhead tanks','Leaking pipe joints and flush tanks','Taps left running after use'])+
+ c('✅ Water-saving tips',['Close taps fully after every use.','Report a drip the moment you see it.','Use a bucket instead of a running tap.','Fix flush tank leaks early.'])+
+ c('📘 Responsible usage guidelines',['Check tank levels before switching on pumps.','Run washing machines with full loads.','Do not hose down floors; mop instead.','Encourage others to report wastage.'])+`</div>`}
+};
+function sDash(){const m=S.reports.filter(r=>r.by==U.name),res=m.filter(r=>r.status=='Resolved').length;
+ return`<h2 style="margin-bottom:16px">Welcome back, ${esc(U.name.split(' ')[0])}</h2><div class="grid g4">${kpi('📋',m.length,'Total complaints submitted')}${kpi('⏳',m.length-res,'Pending complaints')}${kpi('✅',res,'Resolved complaints')}</div>
+ <div class="sec"><h3>Recent complaints</h3><button class="btn" onclick="go('report')">+ Report water wastage</button></div>
+ <div class="card">${table(m.slice(0,5).map(x=>x),'View').replace(/onclick="manage\('([^']+)'\)"/g,"onclick=\"go('track')\"")}</div>`}
+function mDash(){const c=s=>S.reports.filter(r=>r.status==s).length;
+ return`<div class="grid g4">${kpi('📥',c('Submitted'),'New complaints')}${kpi('🛠',c('Assigned')+c('In Progress')+c('Pending'),'Active repairs')}${kpi('✅',c('Resolved'),'Resolved')}</div>
+ <div class="sec"><h3>All reported complaints</h3>${filterBar()}</div><div class="card">${table(filtered(),'Manage')}</div>`}
+function aDash(){const s=stats();
+ after=()=>{
+  chart('#c1',{type:'line',data:{labels:MON,datasets:[{label:'Litres (thousands)',data:MONTHLY,borderColor:'#00b4d8',backgroundColor:'#13c4d633',fill:true,tension:.35}]}});
+  chart('#c2',{type:'bar',data:{labels:BLD,datasets:[{label:'Litres per day (thousands)',data:BDAY,backgroundColor:['#0b2545','#13315c','#00b4d8','#13c4d6','#8fdcea']}]},options:{plugins:{legend:{display:false}}}});
+  chart('#c3',{type:'doughnut',data:{labels:['Pending','Resolved'],datasets:[{data:[s.pend,s.res],backgroundColor:['#f59e0b','#0b2545']}]}});
+  chart('#c4',{type:'bar',data:{labels:TYPES,datasets:[{label:'Live complaints',data:TYPES.map(t=>S.reports.filter(r=>r.type==t).length),backgroundColor:'#13c4d6'}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{precision:0}}}}});
+ };
+ return`<div class="note" style="margin-bottom:14px">Demonstration values: figures start from a sample baseline and update live as complaints change.</div>
+ <div class="grid g4">${kpi('📋',s.tot,'Total reports')}${kpi('⏳',s.pend,'Pending repairs')}${kpi('✅',s.res,'Resolved complaints')}${kpi('💧',s.saved.toLocaleString('en-IN')+' L','Estimated water saved')}</div>
+ <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Monthly water consumption</h3><div style="height:260px"><canvas id="c1"></canvas></div></div>
+ <div class="card"><h3>Building-wise usage</h3><div style="height:260px"><canvas id="c2"></canvas></div></div>
+ <div class="card"><h3>Pending vs resolved</h3><div style="height:260px"><canvas id="c3"></canvas></div></div>
+ <div class="card"><h3>Complaint statistics by issue type</h3><div style="height:260px"><canvas id="c4"></canvas></div></div></div>
+ <div class="card" style="margin-top:16px"><h3>Recent maintenance activities</h3><ul class="act">${S.log.slice(0,6).map(l=>`<li>${esc(l.msg)}<small>${fmt(l.ts)}</small></li>`).join('')}</ul></div>`}
+
+/* ---------- usage page (sample data) ---------- */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHLY=[410,395,430,470,520,540,500,480,455,440,420,405],BDAY=[48,52,38,31,22];
+const DATA={Daily:{l:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],d:[14.2,13.8,15.1,14.6,13.9,12.2,11.8]},Weekly:{l:['W1','W2','W3','W4','W5','W6','W7','W8'],d:[98,95,102,97,93,90,94,88]},Monthly:{l:MON,d:MONTHLY}};
+let per='Daily';
+function usagePage(){
+ after=()=>{const x=DATA[per];
+  chart('#u1',{type:per=='Monthly'?'line':'bar',data:{labels:x.l,datasets:[{label:per+' consumption (thousand litres)',data:x.d,backgroundColor:'#13c4d6',borderColor:'#00b4d8',tension:.35}]}});
+  chart('#u2',{type:'bar',data:{labels:BLD,datasets:[{label:'Thousand litres per day',data:BDAY,backgroundColor:'#0b2545'}]},options:{plugins:{legend:{display:false}}}})};
+ const s=stats();
+ return`<div class="note" style="margin-bottom:14px">Demonstration data. Real readings would come from the Water_Usage table or flow sensors.</div>
+ <div class="grid g4">${kpi('🚰','14.2 k L','Today’s consumption')}${kpi('📉','−6%','Change vs last month')}${kpi('💧',s.saved.toLocaleString('en-IN')+' L','Water saved by repairs')}${kpi('⚠️','Block B','Highest usage building')}</div>
+ <div class="sec"><h3>Consumption</h3><select style="width:auto;margin:0" onchange="per=this.value;render()">${Object.keys(DATA).map(k=>`<option ${k==per?'selected':''}>${k}</option>`).join('')}</select></div>
+ <div class="grid g2"><div class="card"><h3>${per} water consumption</h3><div style="height:270px"><canvas id="u1"></canvas></div></div>
+ <div class="card"><h3>Building-wise consumption</h3><div style="height:270px"><canvas id="u2"></canvas></div></div></div>`}
+
+/* ---------- actions ---------- */
+function pickPhoto(i){
+ const f=i.files[0];if(!f)return;
+ const im=new Image,fr=new FileReader;
+ fr.onload=()=>{im.onload=()=>{const k=Math.min(1,640/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.7);$('#pv').innerHTML=`<img class="pv" src="${photo}" alt="Preview">`};im.src=fr.result};
+ fr.readAsDataURL(f)}
+function submitReport(e){
+ e.preventDefault();const f=new FormData(e.target),id='WW-'+S.seq++;
+ S.reports.unshift({id,title:f.get('title'),type:f.get('type'),building:f.get('building'),floor:f.get('floor'),loc:f.get('loc'),desc:f.get('desc'),photo,by:U.name,date:Date.now(),status:'Submitted',worker:'',notes:'',verified:false});
+ notify('maint','New complaint '+id+' received: '+f.get('title'));notify('admin','New complaint '+id+' submitted');logAct(id+' submitted by '+U.name);
+ photo='';save();view='track';render();toast('Complaint '+id+' submitted successfully')}
+function manage(id){
+ const r=S.reports.find(x=>x.id==id);
+ $('#modal').innerHTML=`<div class="ov" onclick="if(event.target==this)closeM()"><div class="md"><h3>${r.id} · ${esc(r.title)}</h3>
+ <div class="meta">${r.type} · ${esc(r.building)}, floor ${esc(r.floor)}, ${esc(r.loc)}<br>Reported by ${esc(r.by)} on ${fmt(r.date)}</div>
+ <p style="margin:10px 0">${esc(r.desc)}</p>${r.photo?`<img src="${r.photo}" alt="Uploaded photo">`:''}
+ <label>Status<select id="ms">${ST.map(s=>`<option ${s==r.status?'selected':''}>${s}</option>`).join('')}</select></label>
+ <label>Assign to worker<select id="mw"><option value="">Unassigned</option>${WK.map(w=>`<option ${w==r.worker?'selected':''}>${w}</option>`).join('')}</select></label>
+ <label>Repair notes<textarea id="mn">${esc(r.notes)}</textarea></label>
+ <div class="row"><button class="btn" onclick="saveM('${id}')">Save update</button>
+ ${r.status=='Submitted'?`<button class="btn alt" onclick="saveM('${id}','Pending')">Accept complaint</button>`:''}
+ ${r.status!='Resolved'?`<button class="btn ok" onclick="saveM('${id}','Resolved')">Mark resolved</button>`:''}
+ ${U.role=='admin'&&r.status=='Resolved'&&!r.verified?`<button class="btn ok" onclick="verify('${id}')">Verify and close</button>`:''}
+ <button class="btn ghost" onclick="closeM()">Cancel</button></div></div></div>`}
+function closeM(){$('#modal').innerHTML=''}
+function saveM(id,force){
+ const r=S.reports.find(x=>x.id==id),old=r.status,ow=r.worker;
+ r.status=force||$('#ms').value;r.worker=$('#mw').value;r.notes=$('#mn').value.trim();
+ if(!force&&r.worker&&r.worker!=ow&&['Submitted','Pending'].includes(r.status))r.status='Assigned';
+ if(r.status=='Resolved'&&old!='Resolved')r.verified=false;
+ if(r.worker!=ow&&r.worker){logAct(id+' assigned to '+r.worker);notify('student',id+' has been assigned to '+r.worker)}
+ if(r.status!=old){const m={Pending:'was accepted by the maintenance team',Assigned:'has been assigned',['In Progress']:'repair is in progress',Resolved:'has been resolved'}[r.status]||'is now '+r.status;
+  notify('student',id+' '+m);logAct(id+' status changed to '+r.status);if(r.status=='Resolved')notify('admin',id+' resolved and waiting for verification')}
+ save();closeM();render();toast(id+' updated')}
+function verify(id){const r=S.reports.find(x=>x.id==id);r.verified=true;logAct(id+' verified and closed by admin');notify('student',id+' repair was verified and closed');save();closeM();render();toast(id+' verified and closed')}
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeM()});
+render();
+</script>
+</body>
+</html>
